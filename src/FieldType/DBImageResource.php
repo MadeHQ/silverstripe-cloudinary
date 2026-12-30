@@ -21,6 +21,7 @@ use MadeHQ\Cloudinary\Traits\Quality;
 use MadeHQ\Cloudinary\Traits\Scale;
 use MadeHQ\Cloudinary\Traits\Thumb;
 use MadeHQ\Cloudinary\Utils\Colour;
+use SilverStripe\Forms\FormField;
 
 class DBImageResource extends DBSingleResource
 {
@@ -176,7 +177,7 @@ class DBImageResource extends DBSingleResource
     /**
      * {@inheritdoc}
      */
-    public function scaffoldFormField($title = null, $params = null)
+    public function scaffoldFormField(?string $title = null, array $params = []): ?FormField
     {
         return ImageField::create($this->name, $title);
     }
@@ -184,7 +185,7 @@ class DBImageResource extends DBSingleResource
     /**
      * {@inheritdoc}
      */
-    public function forTemplate()
+    public function forTemplate(): string
     {
         $asset = $this->asset;
 

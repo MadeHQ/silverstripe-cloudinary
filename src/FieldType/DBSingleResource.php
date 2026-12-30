@@ -9,6 +9,7 @@ use Cloudinary\Asset\Media;
 use Cloudinary\Transformation\CommonTransformation;
 use Cloudinary\Transformation\Flag;
 use MadeHQ\Cloudinary\Utils\Helper;
+use SilverStripe\Model\ModelData;
 
 abstract class DBSingleResource extends DBBaseResource
 {
@@ -63,25 +64,25 @@ abstract class DBSingleResource extends DBBaseResource
     /**
      * @return mixed
      */
-    protected function getJSONValue($property)
+    protected function getJSONValue($property): string
     {
         $json = $this->getJSON();
 
         if (!$json) {
-            return null;
+            return '';
         }
 
         if (property_exists($json, $property)) {
             return $json->{$property};
         }
 
-        return null;
+        return '';
     }
 
     /**
      * {@inheritdoc}
      */
-    public function setValue($value, $record = null, $markChanged = true)
+    public function setValue(mixed $value, ModelData|array|null $record = null, bool $markChanged = true): static
     {
         parent::setValue($value, $record, $markChanged);
 
@@ -139,7 +140,7 @@ abstract class DBSingleResource extends DBBaseResource
     /**
      * @return string
      */
-    public function getName()
+    public function getName(): string
     {
         return $this->getJSONValue('name');
     }
@@ -250,7 +251,7 @@ abstract class DBSingleResource extends DBBaseResource
     /**
      * @{inheritdoc}
      */
-    public function forTemplate()
+    public function forTemplate(): string
     {
         $asset = $this->asset;
 

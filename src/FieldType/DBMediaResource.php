@@ -19,6 +19,7 @@ use MadeHQ\Cloudinary\Traits\Quality;
 use MadeHQ\Cloudinary\Traits\Scale;
 use MadeHQ\Cloudinary\Traits\VideoCodec;
 use MadeHQ\Cloudinary\Traits\VideoSampling;
+use SilverStripe\Forms\FormField;
 
 class DBMediaResource extends DBSingleResource
 {
@@ -157,7 +158,7 @@ class DBMediaResource extends DBSingleResource
     /**
      * {@inheritdoc}
      */
-    public function scaffoldFormField($title = null, $params = null)
+    public function scaffoldFormField(?string $title = null, array $params = []): ?FormField
     {
         return MediaField::create($this->name, $title);
     }
@@ -165,7 +166,7 @@ class DBMediaResource extends DBSingleResource
     /**
      * {@inheritdoc}
      */
-    public function forTemplate()
+    public function forTemplate(): string
     {
         $asset = $this->asset;
 

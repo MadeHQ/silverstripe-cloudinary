@@ -3,13 +3,14 @@
 namespace MadeHQ\Cloudinary\FieldType;
 
 use MadeHQ\Cloudinary\Forms\MultiFileField;
+use SilverStripe\Forms\FormField;
 
 class DBMultiFileResource extends DBMultiResource
 {
     /**
      * {@inheritdoc}
      */
-    public function scaffoldFormField($title = null, $params = null)
+    public function scaffoldFormField(?string $title = null, array $params = []): ?FormField
     {
         return MultiFileField::create($this->name, $title);
     }

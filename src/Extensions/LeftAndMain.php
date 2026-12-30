@@ -2,11 +2,11 @@
 
 namespace MadeHQ\Cloudinary\Extensions;
 
-use SilverStripe\Admin\LeftAndMainExtension;
 use SilverStripe\Core\Config\Config;
+use SilverStripe\Core\Extension;
 use SilverStripe\View\Requirements;
 
-class LeftAndMain extends LeftAndMainExtension
+class LeftAndMain extends Extension
 {
     /**
      * Add the Cloudinary config to left and main

@@ -3,13 +3,14 @@
 namespace MadeHQ\Cloudinary\FieldType;
 
 use MadeHQ\Cloudinary\Forms\FileField;
+use SilverStripe\Forms\FormField;
 
 class DBFileResource extends DBSingleResource
 {
     /**
      * {@inheritdoc}
      */
-    public function scaffoldFormField($title = null, $params = null)
+    public function scaffoldFormField(?string $title = null, array $params = []): ?FormField
     {
         return FileField::create($this->name, $title);
     }
@@ -17,7 +18,7 @@ class DBFileResource extends DBSingleResource
     /**
      * {@inheritdoc}
      */
-    public function forTemplate()
+    public function forTemplate(): string
     {
         $asset = $this->asset;
 

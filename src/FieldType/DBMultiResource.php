@@ -8,11 +8,11 @@ use Countable;
 use IteratorAggregate;
 use Exception;
 use MadeHQ\Cloudinary\Utils\Helper;
-use SilverStripe\ORM\Limitable;
-use SilverStripe\ORM\Map;
+use SilverStripe\Model\List\Map;
+use SilverStripe\Model\ModelData;
 use Traversable;
 
-abstract class DBMultiResource extends DBBaseResource implements ArrayAccess, Countable, IteratorAggregate, Limitable
+abstract class DBMultiResource extends DBBaseResource implements ArrayAccess, Countable, IteratorAggregate
 {
     /**
      * @config
@@ -30,7 +30,7 @@ abstract class DBMultiResource extends DBBaseResource implements ArrayAccess, Co
     /**
      * {@inheritdoc}
      */
-    public function setValue($value, $record = null, $markChanged = true)
+    public function setValue(mixed $value, ModelData|array|null $record = null, bool $markChanged = true): static
     {
         parent::setValue($value, $record, $markChanged);
 
@@ -304,7 +304,7 @@ abstract class DBMultiResource extends DBBaseResource implements ArrayAccess, Co
     /**
      * @return ArrayIterator
      */
-    public function forTemplate()
+    public function forTemplate(): string
     {
         return $this->getIterator();
     }

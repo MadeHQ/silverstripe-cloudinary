@@ -3,9 +3,9 @@
 namespace MadeHQ\Cloudinary\Utils;
 
 use OzdemirBurak\Iris\Color\Factory;
-use SilverStripe\View\ViewableData;
+use SilverStripe\Model\ModelData;
 
-class Colour extends ViewableData
+class Colour extends ModelData
 {
     /**
      * @var OzdemirBurak\Iris\BaseColor $colour
@@ -243,7 +243,7 @@ class Colour extends ViewableData
     /**
      * @return string
      */
-    public function forTemplate()
+    public function forTemplate(): string
     {
         return (string) $this->colour;
     }
